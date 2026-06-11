@@ -1,0 +1,27 @@
+A -> target-server = 192.168.160.1:443
+B -> mitm-proxy = 192.168.160.1:1337
+C -> attacker-server = 192.168.160.1:4444
+D -> browser
+
+D -> C: inform about attack and wait
+    C -> B: set up proxy enter stream mode
+    C -> D: confirm attack setup
+D: enter attack loop_out
+loop_out: (loop with each byte of the secret)
+    D -> C: request to get padding and wait
+        C -> D: setup and return padding
+    D -> A: setup wss://target-server/beast?pad=...
+    D -> C: inform about sending padding and wait
+        C -> D: setup and return confirmation
+    D: enter loop_in to brute-force next byte
+    loop_in: (loop with each guess for the next byte)
+        D -> C: request for next plaintext
+            C -> D: setup and return plaintext
+        D -> A: send request with plaintext through websocket
+        D -> C: inform about sending plaintext and wait
+            C -> D: setup and return confirmation
+        D: if confirmation is correct, break loop_in and continue to next byte
+    D -> C: check status of attack and wait
+        C -> D: setup and return status
+    D: if attack is complete, break loop_out and finish
+D -> C: inform about attack completion

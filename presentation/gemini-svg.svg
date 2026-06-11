@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 680" width="100%" height="100%">
+
+  <style>
+    .node { fill: #ffffff; stroke: #475569; stroke-width: 2; rx: 8; }
+    .node-target { fill: #fff1f2; stroke: #e11d48; stroke-width: 2.5; rx: 8; }
+    .node-proxy { fill: #f0fdf4; stroke: #16a34a; stroke-width: 2.5; rx: 8; }
+    .node-attacker { fill: #f5f3ff; stroke: #7c3aed; stroke-width: 2.5; rx: 8; }
+    .node-browser { fill: #f0f9ff; stroke: #0284c7; stroke-width: 2.5; rx: 8; }
+    
+    .plane-box { fill: none; stroke-width: 2; stroke-dasharray: 8 4; rx: 12; }
+    
+    .title { font-family: sans-serif; font-weight: bold; font-size: 15px; fill: #0f172a; }
+    .text { font-family: sans-serif; font-size: 13px; fill: #334155; }
+    .code { font-family: monospace; font-size: 12px; fill: #b91c1c; font-weight: bold; }
+    
+    .line-data { stroke: #ea580c; stroke-width: 2.5; fill: none; }
+    .line-control { stroke: #2563eb; stroke-width: 2.5; fill: none; stroke-dasharray: 6 3; }
+    .arrow-data { fill: #ea580c; }
+    .arrow-control { fill: #2563eb; }
+  </style>
+
+  <defs>
+    <marker id="arrow-data" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" class="arrow-data" />
+    </marker>
+    <marker id="arrow-control" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" class="arrow-control" />
+    </marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#ffffff"/>
+
+  <rect x="20" y="50" width="940" height="270" class="plane-box" stroke="#ea580c" />
+  <text x="40" y="80" class="title" fill="#ea580c">🟠 DATA PLANE (Luồng dữ liệu mạng thuần túy)</text>
+
+  <rect x="20" y="340" width="940" height="310" class="plane-box" stroke="#2563eb" />
+  <text x="40" y="370" class="title" fill="#2563eb">🔵 CONTROL PLANE (Luồng điều khiển, Trạng thái &amp; Thuật toán)</text>
+
+  <rect x="50" y="110" width="220" height="150" class="node-browser" />
+  <text x="65" y="135" class="title" fill="#0369a1">🌐 Victim Browser</text>
+  <text x="65" y="160" class="text">• Context: Nạn nhân đăng nhập</text>
+  <text x="65" y="180" class="text">• Chứa: Cookie thật</text>
+  <text x="65" y="200" class="text">• Action: Kích hoạt WebSocket</text>
+  <text x="65" y="225" class="code">TLS 1.0 Client</text>
+
+  <rect x="400" y="110" width="220" height="150" class="node-proxy" />
+  <text x="415" y="135" class="title" fill="#15803d">🕵️ MITM Proxy L4</text>
+  <text x="415" y="160" class="text">• Forward raw TCP traffic</text>
+  <text x="415" y="180" class="text">• Trích xuất TLS Ciphertext</text>
+  <text x="415" y="210" class="code">Port: 443 (Forward)</text>
+  <text x="415" y="230" class="code">Port: 1337 (Monitor)</text>
+
+  <rect x="730" y="110" width="210" height="150" class="node-target" />
+  <text x="745" y="135" class="title" fill="#be123c">🎯 Target Web Server</text>
+  <text x="745" y="160" class="text">• Xử lý HTTP &amp; /beast WS</text>
+  <text x="745" y="180" class="text">• Kiểm tra session auth</text>
+  <text x="745" y="200" class="text">• OpenSSL (AES-CBC)</text>
+  <text x="745" y="225" class="code">IP: 192.168.160.1:443</text>
+
+  <rect x="50" y="420" width="220" height="180" class="node-browser" />
+  <text x="65" y="445" class="title" fill="#0369a1">📜 JS Payload (Via XSS)</text>
+  <text x="65" y="470" class="text">• Chạy lặp (Inner &amp; Outer)</text>
+  <text x="65" y="490" class="text">• Gửi Guess qua WS</text>
+  <text x="65" y="510" class="text">• Phụ thuộc state Backend</text>
+  <text x="65" y="540" class="code">State: Guess Alphabet</text>
+  <text x="65" y="560" class="code">State: Guess Index</text>
+
+  <rect x="730" y="420" width="210" height="180" class="node-attacker" />
+  <text x="745" y="445" class="title" fill="#6d28d9">⚔️ Attacker C2 Server</text>
+  <text x="745" y="470" class="text">• Tính toán padding căn block</text>
+  <text x="745" y="490" class="text">• Đọc Ciphertext từ Stream</text>
+  <text x="745" y="510" class="text">• So sánh Ciphertext</text>
+  <text x="745" y="540" class="code">IP: 192.168.160.1:4444</text>
+  <text x="745" y="560" class="code">State: is_running</text>
+
+
+  <path d="M 270 185 L 390 185" class="line-data" marker-end="url(#arrow-data)" />
+  <text x="335" y="175" font-family="sans-serif" font-weight="bold" font-size="12px" fill="#ea580c" text-anchor="middle">1. TLS + WS Frame</text>
+
+  <path d="M 620 185 L 720 185" class="line-data" marker-end="url(#arrow-data)" />
+  <text x="675" y="175" font-family="sans-serif" font-weight="bold" font-size="12px" fill="#ea580c" text-anchor="middle">2. Forward TLS</text>
+
+
+  <path d="M 510 260 L 510 380 L 730 450" class="line-control" marker-end="url(#arrow-control)" />
+  <text x="520" y="360" font-family="sans-serif" font-weight="bold" font-size="12px" fill="#2563eb">3. Stream Ciphertext (JSON)</text>
+
+  <path d="M 270 510 L 720 510" class="line-control" marker-end="url(#arrow-control)" />
+  <text x="495" y="500" font-family="sans-serif" font-weight="bold" font-size="12px" fill="#2563eb" text-anchor="middle">4. API: /get_padding &amp; /get_plaintext</text>
+
+  <path d="M 160 420 L 160 270" class="line-control" marker-end="url(#arrow-control)" />
+  <text x="170" y="335" font-family="sans-serif" font-weight="bold" font-size="12px" fill="#2563eb">Trigger wss://</text>
+
+</svg>

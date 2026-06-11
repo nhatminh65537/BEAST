@@ -1,0 +1,78 @@
+2026-03-06 15:17:07,205 INFO Attack started | target=target-server:443 proxy=mitm-proxy:1337
+2026-03-06 15:17:25,126 INFO Crafted plaintext first byte matches IV first byte | byte=0xfe
+2026-03-06 15:18:19,377 INFO Crafted plaintext first byte matches IV first byte | byte=0xfe
+2026-03-06 15:18:21,932 INFO Crafted plaintext first byte matches IV first byte | byte=0xfe
+2026-03-06 15:25:36,863 INFO Crafted plaintext first byte matches IV first byte | byte=0xfe
+2026-03-06 15:26:43,897 INFO Crafted plaintext first byte matches IV first byte | byte=0xfe
+2026-03-06 15:30:52,783 INFO Crafted plaintext first byte matches IV first byte | byte=0xfe
+2026-03-06 15:33:19,974 INFO Crafted plaintext first byte matches IV first byte | byte=0xfe
+2026-03-06 15:36:45,940 INFO Crafted plaintext first byte matches IV first byte | byte=0xfe
+2026-03-06 15:39:44,300 INFO Crafted plaintext first byte matches IV first byte | byte=0xfe
+2026-03-06 15:43:21,783 INFO Crafted plaintext first byte matches IV first byte | byte=0xfe
+2026-03-06 15:52:33,522 INFO Crafted plaintext first byte matches IV first byte | byte=0xfe
+2026-03-06 15:52:57,587 INFO Crafted plaintext first byte matches IV first byte | byte=0xfe
+2026-03-06 15:54:25,139 INFO Crafted plaintext first byte matches IV first byte | byte=0xfe
+2026-03-06 15:59:52,166 WARNING Proxy stream ended or invalid data: Expecting value: line 1 column 1 (char 0)
+2026-03-06 15:59:52,169 WARNING get_plaintext failed: no ciphertext available from proxy
+2026-03-06 15:59:58,469 WARNING Proxy stream ended or invalid data: Expecting value: line 1 column 1 (char 0)
+2026-03-06 15:59:58,469 WARNING connect_socket_ack failed: no ciphertext available from proxy
+2026-03-06 16:00:04,402 WARNING Proxy stream ended or invalid data: Expecting value: line 1 column 1 (char 0)
+2026-03-06 16:00:04,403 WARNING connect_socket_ack failed: no ciphertext available from proxy
+2026-03-06 16:00:10,157 WARNING Proxy stream ended or invalid data: Expecting value: line 1 column 1 (char 0)
+2026-03-06 16:00:10,158 WARNING connect_socket_ack failed: no ciphertext available from proxy
+2026-03-06 16:00:15,946 WARNING Proxy stream ended or invalid data: Expecting value: line 1 column 1 (char 0)
+2026-03-06 16:00:15,947 WARNING connect_socket_ack failed: no ciphertext available from proxy
+2026-03-06 16:00:21,991 WARNING Proxy stream ended or invalid data: Expecting value: line 1 column 1 (char 0)
+2026-03-06 16:00:21,992 WARNING connect_socket_ack failed: no ciphertext available from proxy
+2026-03-06 16:00:28,142 WARNING Proxy stream ended or invalid data: Expecting value: line 1 column 1 (char 0)
+2026-03-06 16:00:28,143 WARNING connect_socket_ack failed: no ciphertext available from proxy
+2026-03-06 16:00:33,958 WARNING Proxy stream ended or invalid data: Expecting value: line 1 column 1 (char 0)
+2026-03-06 16:00:33,959 WARNING connect_socket_ack failed: no ciphertext available from proxy
+2026-03-06 16:00:39,723 WARNING Proxy stream ended or invalid data: Expecting value: line 1 column 1 (char 0)
+2026-03-06 16:00:39,724 WARNING connect_socket_ack failed: no ciphertext available from proxy
+2026-03-06 16:00:45,696 WARNING Proxy stream ended or invalid data: Expecting value: line 1 column 1 (char 0)
+2026-03-06 16:00:45,697 WARNING connect_socket_ack failed: no ciphertext available from proxy
+2026-03-06 16:00:51,496 WARNING Proxy stream ended or invalid data: Expecting value: line 1 column 1 (char 0)
+2026-03-06 16:00:51,497 WARNING connect_socket_ack failed: no ciphertext available from proxy
+2026-03-06 16:00:57,661 WARNING Proxy stream ended or invalid data: Expecting value: line 1 column 1 (char 0)
+2026-03-06 16:00:57,662 WARNING connect_socket_ack failed: no ciphertext available from proxy
+2026-03-06 16:01:03,620 WARNING Proxy stream ended or invalid data: Expecting value: line 1 column 1 (char 0)
+2026-03-06 16:01:03,621 WARNING connect_socket_ack failed: no ciphertext available from proxy
+2026-03-06 16:01:09,447 WARNING Proxy stream ended or invalid data: Expecting value: line 1 column 1 (char 0)
+2026-03-06 16:01:09,448 WARNING connect_socket_ack failed: no ciphertext available from proxy
+2026-03-06 16:01:15,267 WARNING Proxy stream ended or invalid data: Expecting value: line 1 column 1 (char 0)
+2026-03-06 16:01:15,267 WARNING connect_socket_ack failed: no ciphertext available from proxy
+2026-03-06 16:01:21,026 WARNING Proxy stream ended or invalid data: Expecting value: line 1 column 1 (char 0)
+2026-03-06 16:01:21,026 WARNING connect_socket_ack failed: no ciphertext available from proxy
+2026-03-06 16:01:27,200 WARNING Proxy stream ended or invalid data: Expecting value: line 1 column 1 (char 0)
+2026-03-06 16:01:27,201 WARNING connect_socket_ack failed: no ciphertext available from proxy
+2026-03-06 16:01:32,936 WARNING Proxy stream ended or invalid data: Expecting value: line 1 column 1 (char 0)
+2026-03-06 16:01:32,938 WARNING connect_socket_ack failed: no ciphertext available from proxy
+2026-03-06 16:01:38,747 WARNING Proxy stream ended or invalid data: Expecting value: line 1 column 1 (char 0)
+2026-03-06 16:01:38,748 WARNING connect_socket_ack failed: no ciphertext available from proxy
+2026-03-06 16:01:44,610 WARNING Proxy stream ended or invalid data: Expecting value: line 1 column 1 (char 0)
+2026-03-06 16:01:44,611 WARNING connect_socket_ack failed: no ciphertext available from proxy
+2026-03-06 16:01:50,527 WARNING Proxy stream ended or invalid data: Expecting value: line 1 column 1 (char 0)
+2026-03-06 16:01:50,527 WARNING connect_socket_ack failed: no ciphertext available from proxy
+2026-03-06 16:01:56,438 WARNING Proxy stream ended or invalid data: Expecting value: line 1 column 1 (char 0)
+2026-03-06 16:01:56,439 WARNING connect_socket_ack failed: no ciphertext available from proxy
+2026-03-06 16:02:02,310 WARNING Proxy stream ended or invalid data: Expecting value: line 1 column 1 (char 0)
+2026-03-06 16:02:02,311 WARNING connect_socket_ack failed: no ciphertext available from proxy
+2026-03-06 16:02:05,243 INFO Attack stopped by user
+2026-03-06 16:02:08,096 WARNING Proxy stream ended or invalid data: [Errno 9] Bad file descriptor
+2026-03-06 16:02:08,098 WARNING connect_socket_ack failed: no ciphertext available from proxy
+2026-03-28 08:27:38,476 INFO Attacker server booting | target=target-server:443 proxy=mitm-proxy:1337
+2026-03-28 09:18:08,870 INFO Attack started | target=target-server:443 proxy=mitm-proxy:1337
+2026-03-28 09:18:43,776 WARNING Proxy stream ended or invalid data: Expecting value: line 1 column 1 (char 0)
+2026-03-28 09:18:43,777 WARNING get_plaintext failed: no ciphertext available from proxy
+2026-03-28 09:18:51,522 WARNING Proxy stream ended or invalid data: Expecting value: line 1 column 1 (char 0)
+2026-03-28 09:18:51,523 WARNING connect_socket_ack failed: no ciphertext available from proxy
+2026-03-28 09:18:58,280 WARNING Proxy stream ended or invalid data: Expecting value: line 1 column 1 (char 0)
+2026-03-28 09:18:58,281 WARNING connect_socket_ack failed: no ciphertext available from proxy
+2026-03-28 09:19:04,611 WARNING Proxy stream ended or invalid data: Expecting value: line 1 column 1 (char 0)
+2026-03-28 09:19:04,612 WARNING connect_socket_ack failed: no ciphertext available from proxy
+2026-03-28 09:19:07,811 WARNING start called while already running
+2026-03-28 09:19:20,761 WARNING start called while already running
+2026-03-28 09:19:49,453 WARNING start called while already running
+2026-03-28 09:20:07,090 INFO Attacker server booting | target=target-server:443 proxy=mitm-proxy:1337
+2026-03-28 09:20:14,889 INFO Attack started | target=target-server:443 proxy=mitm-proxy:1337

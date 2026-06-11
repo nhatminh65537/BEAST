@@ -1,0 +1,12 @@
+GET /dashboard?pad=XXXXXXXXXXXX HTTP/1.1
+Host: 192.168.160.1
+User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64; rv:5.0.1) Gecko/20100101 Firefox/5.0.1
+Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8
+Accept-Language: en-us,en;q=0.5
+Accept-Encoding: gzip, deflate
+Accept-Charset: ISO-8859-1,utf-8;q=0.7,*;q=0.7
+Connection: keep-alive
+Referer: http://192.168.160.1:4444/fishing
+Origin: http://192.168.160.1:4444
+Cookie: session=4e8cfde92139c69ec883df79b7fb3575
+

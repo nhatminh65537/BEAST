@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>WebSocket Client - BEAST</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            border-bottom: 2px solid #9C27B0;
+            padding-bottom: 10px;
+        }
+        .status {
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        .status.disconnected {
+            background-color: #ffebee;
+            color: #c62828;
+            border: 1px solid #ef5350;
+        }
+        .status.connecting {
+            background-color: #fff3e0;
+            color: #e65100;
+            border: 1px solid #ff9800;
+        }
+        .status.connected {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            border: 1px solid #4caf50;
+        }
+        .controls {
+            margin: 20px 0;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 5px 5px 5px 0;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        button.connect {
+            background-color: #4CAF50;
+            color: white;
+        }
+        button.connect:hover {
+            background-color: #45a049;
+        }
+        button.disconnect {
+            background-color: #f44336;
+            color: white;
+        }
+        button.disconnect:hover {
+            background-color: #da190b;
+        }
+        button:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+        }
+        .message-area {
+            margin: 20px 0;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: bold;
+        }
+        input[type="text"],
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-family: monospace;
+        }
+        textarea {
+            margin-bottom: 10px;
+            resize: vertical;
+        }
+        button.send {
+            background-color: #2196F3;
+            color: white;
+        }
+        button.send:hover {
+            background-color: #0b7dda;
+        }
+        .log {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            max-height: 400px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 12px;
+        }
+        .log-entry {
+            margin: 5px 0;
+            padding: 5px;
+            border-left: 3px solid #ccc;
+            padding-left: 10px;
+        }
+        .log-entry.info {
+            border-left-color: #2196F3;
+            color: #0d47a1;
+        }
+        .log-entry.success {
+            border-left-color: #4CAF50;
+            color: #1b5e20;
+        }
+        .log-entry.error {
+            border-left-color: #f44336;
+            color: #b71c1c;
+        }
+        .log-entry.send {
+            border-left-color: #FF9800;
+            color: #e65100;
+        }
+        .log-entry.receive {
+            border-left-color: #9C27B0;
+            color: #4a148c;
+        }
+        .back-link {
+            margin-top: 20px;
+        }
+        .back-link a {
+            color: #9C27B0;
+            text-decoration: none;
+        }
+        .back-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>WebSocket Client (hixie-76)</h1>
+        
+        <div id="status" class="status disconnected">
+            Status: Disconnected
+        </div>
+        
+        <div class="controls">
+            <label for="wsUrl">WebSocket URL:</label>
+            <input type="text" id="wsUrl" value="wss://{{ host }}/beast">
+            <br><br>
+            <button class="connect" id="btnConnect" onclick="connectWebSocket()">Connect</button>
+            <button class="disconnect" id="btnDisconnect" onclick="disconnectWebSocket()" disabled>Disconnect</button>
+        </div>
+        
+        <div class="message-area">
+            <label for="message">Message (Text):</label>
+            <textarea id="message" rows="4" placeholder="Enter your message here...">Hello from Firefox 5.0.1!</textarea>
+            <button class="send" id="btnSend" onclick="sendMessage()" disabled>Send Text Frame</button>
+        </div>
+        
+        <div>
+            <h3>Connection Log:</h3>
+            <div id="log" class="log">
+                <div class="log-entry info">Ready to connect. Using hixie-76 protocol.</div>
+            </div>
+        </div>
+        
+        <div class="back-link">
+            <a href="/dashboard">← Back to Dashboard</a>
+        </div>
+    </div>
+    
+    <script>
+        var ws = null;
+        
+        function addLog(message, type) {
+            var log = document.getElementById('log');
+            var entry = document.createElement('div');
+            entry.className = 'log-entry ' + type;
+            var timestamp = new Date().toLocaleTimeString();
+            entry.textContent = '[' + timestamp + '] ' + message;
+            log.appendChild(entry);
+            log.scrollTop = log.scrollHeight;
+        }
+        
+        function updateStatus(status, className) {
+            var statusDiv = document.getElementById('status');
+            statusDiv.textContent = 'Status: ' + status;
+            statusDiv.className = 'status ' + className;
+        }
+        
+        function connectWebSocket() {
+            var url = document.getElementById('wsUrl').value;
+            
+            try {
+                addLog('Connecting to ' + url + '...', 'info');
+                updateStatus('Connecting...', 'connecting');
+                
+                // Firefox 5.0.1 supports WebSocket with hixie-76 protocol
+                // No need to specify protocol, it will use hixie-76 automatically
+                ws = new WebSocket(url);
+                
+                ws.onopen = function() {
+                    addLog('WebSocket connected successfully!', 'success');
+                    updateStatus('Connected', 'connected');
+                    document.getElementById('btnConnect').disabled = true;
+                    document.getElementById('btnDisconnect').disabled = false;
+                    document.getElementById('btnSend').disabled = false;
+                };
+                
+                ws.onmessage = function(event) {
+                    addLog('Received: ' + event.data, 'receive');
+                };
+                
+                ws.onerror = function(error) {
+                    addLog('WebSocket error occurred', 'error');
+                    console.log('Error:', error);
+                };
+                
+                ws.onclose = function() {
+                    addLog('WebSocket connection closed', 'info');
+                    updateStatus('Disconnected', 'disconnected');
+                    document.getElementById('btnConnect').disabled = false;
+                    document.getElementById('btnDisconnect').disabled = true;
+                    document.getElementById('btnSend').disabled = true;
+                    ws = null;
+                };
+                
+            } catch (e) {
+                addLog('Error connecting: ' + e.message, 'error');
+                updateStatus('Error', 'disconnected');
+            }
+        }
+        
+        function disconnectWebSocket() {
+            if (ws) {
+                addLog('Disconnecting...', 'info');
+                ws.close();
+            }
+        }
+        
+        function sendMessage() {
+            if (!ws || ws.readyState !== WebSocket.OPEN) {
+                addLog('WebSocket is not connected', 'error');
+                return;
+            }
+            
+            var message = document.getElementById('message').value;
+            
+            try {
+                ws.send(message);
+                addLog('Sent: ' + message, 'send');
+            } catch (e) {
+                addLog('Error sending message: ' + e.message, 'error');
+            }
+        }
+        
+        // Allow sending with Ctrl+Enter
+        document.getElementById('message').addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.keyCode === 13) {
+                sendMessage();
+            }
+        });
+    </script>
+</body>
+</html>

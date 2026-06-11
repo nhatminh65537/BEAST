@@ -1,0 +1,159 @@
+<svg viewBox="0 0 960 660" xmlns="http://www.w3.org/2000/svg">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+
+  <style>
+    .title { font: bold 24px sans-serif; fill: #1a202c; text-anchor: middle; }
+    .label-header { font: bold 16px sans-serif; fill: #2d3748; }
+    .text-body { font: 14px sans-serif; fill: #4a5568; }
+    .text-code { font: bold 14px monospace; fill: #c53030; }
+
+    .box-container { fill: #f7fafc; stroke: #cbd5e0; stroke-width: 2; rx: 12; }
+    .box-block { fill: #ffffff; stroke: #a0aec0; stroke-width: 1.5; rx: 6; }
+
+    .color-known { fill: #c6f6d5; stroke: #38a169; stroke-width: 1; }
+    .color-cookie { fill: #fee2e2; stroke: #e53e3e; stroke-width: 1; }
+    .color-guess { fill: #fef3c7; stroke: #d97706; stroke-width: 1; }
+
+    .byte-char { font: bold 13px monospace; fill: #1f2937; text-anchor: middle; dominant-baseline: middle; }
+    .byte-char-cookie { font: bold 13px monospace; fill: #c53030; text-anchor: middle; dominant-baseline: middle; }
+    .byte-char-guess { font: bold 13px monospace; fill: #b45309; text-anchor: middle; dominant-baseline: middle; }
+
+    .arrow-line { stroke: #718096; stroke-width: 2.5; fill: none; }
+    .arrow-head { fill: #718096; }
+  </style>
+
+  <defs>
+    <marker id="head" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" class="arrow-head"/>
+    </marker>
+  </defs>
+
+  <text x="480" y="44" class="title">Cơ chế "Gắp" từng Byte CBC (BEAST)</text>
+
+  <g transform="translate(60, 80)">
+    <rect x="0" y="0" width="390" height="290" class="box-container"/>
+    <text x="20" y="30" class="label-header">BƯỚC 1: Xử lý Mẫu Target</text>
+
+    <text x="20" y="58" class="text-body">Attacker căn block để byte bí mật đầu tiên rơi vào vị trí cuối.</text>
+    <text x="20" y="78" class="text-body">15 byte đầu block đã biết trước: ookie: session=</text>
+
+    <g transform="translate(20, 112)">
+      <text x="0" y="-10" class="text-body" font-weight="bold">Target plaintext block (16 byte):</text>
+      <rect x="0" y="0" width="290" height="46" class="box-block"/>
+
+      <rect x="0" y="0" width="18" height="46" class="color-known"/>
+      <text x="9" y="23" class="byte-char">o</text>
+      <rect x="18" y="0" width="18" height="46" class="color-known"/>
+      <text x="27" y="23" class="byte-char">o</text>
+      <rect x="36" y="0" width="18" height="46" class="color-known"/>
+      <text x="45" y="23" class="byte-char">k</text>
+      <rect x="54" y="0" width="18" height="46" class="color-known"/>
+      <text x="63" y="23" class="byte-char">i</text>
+      <rect x="72" y="0" width="18" height="46" class="color-known"/>
+      <text x="81" y="23" class="byte-char">e</text>
+      <rect x="90" y="0" width="18" height="46" class="color-known"/>
+      <text x="99" y="23" class="byte-char">:</text>
+      <rect x="108" y="0" width="18" height="46" class="color-known"/>
+      <text x="117" y="23" class="byte-char">SP</text>
+      <rect x="126" y="0" width="18" height="46" class="color-known"/>
+      <text x="135" y="23" class="byte-char">s</text>
+      <rect x="144" y="0" width="18" height="46" class="color-known"/>
+      <text x="153" y="23" class="byte-char">e</text>
+      <rect x="162" y="0" width="18" height="46" class="color-known"/>
+      <text x="171" y="23" class="byte-char">s</text>
+      <rect x="180" y="0" width="18" height="46" class="color-known"/>
+      <text x="189" y="23" class="byte-char">s</text>
+      <rect x="198" y="0" width="18" height="46" class="color-known"/>
+      <text x="207" y="23" class="byte-char">i</text>
+      <rect x="216" y="0" width="18" height="46" class="color-known"/>
+      <text x="225" y="23" class="byte-char">o</text>
+      <rect x="234" y="0" width="18" height="46" class="color-known"/>
+      <text x="243" y="23" class="byte-char">n</text>
+      <rect x="252" y="0" width="18" height="46" class="color-known"/>
+      <text x="261" y="23" class="byte-char">=</text>
+
+      <rect x="270" y="0" width="20" height="46" class="color-cookie"/>
+      <text x="280" y="23" class="byte-char-cookie">C1</text>
+    </g>
+
+    <text x="20" y="218" class="text-body" font-weight="bold">Ciphertext mục tiêu thu được:</text>
+    <rect x="20" y="230" width="350" height="38" class="box-block" fill="#ebf8ff" stroke="#3182ce"/>
+    <text x="195" y="254" class="text-code" text-anchor="middle" fill="#1a365d">Ciphertext Block T (C_target)</text>
+  </g>
+
+  <g transform="translate(510, 80)">
+    <rect x="0" y="0" width="390" height="290" class="box-container"/>
+    <text x="20" y="30" class="label-header">BƯỚC 2: Craft Plaintext Gửi Đi (WS)</text>
+
+    <text x="20" y="58" class="text-body">Browser gửi frame WS rất nhanh với block giả mạo:</text>
+    <text x="20" y="78" class="text-body">ookie: session= + byte đoán g</text>
+
+    <g transform="translate(20, 112)">
+      <text x="0" y="-10" class="text-body" font-weight="bold">Craft plaintext block (16 byte):</text>
+      <rect x="0" y="0" width="290" height="46" class="box-block"/>
+
+      <rect x="0" y="0" width="18" height="46" class="color-known"/>
+      <text x="9" y="23" class="byte-char">o</text>
+      <rect x="18" y="0" width="18" height="46" class="color-known"/>
+      <text x="27" y="23" class="byte-char">o</text>
+      <rect x="36" y="0" width="18" height="46" class="color-known"/>
+      <text x="45" y="23" class="byte-char">k</text>
+      <rect x="54" y="0" width="18" height="46" class="color-known"/>
+      <text x="63" y="23" class="byte-char">i</text>
+      <rect x="72" y="0" width="18" height="46" class="color-known"/>
+      <text x="81" y="23" class="byte-char">e</text>
+      <rect x="90" y="0" width="18" height="46" class="color-known"/>
+      <text x="99" y="23" class="byte-char">:</text>
+      <rect x="108" y="0" width="18" height="46" class="color-known"/>
+      <text x="117" y="23" class="byte-char">SP</text>
+      <rect x="126" y="0" width="18" height="46" class="color-known"/>
+      <text x="135" y="23" class="byte-char">s</text>
+      <rect x="144" y="0" width="18" height="46" class="color-known"/>
+      <text x="153" y="23" class="byte-char">e</text>
+      <rect x="162" y="0" width="18" height="46" class="color-known"/>
+      <text x="171" y="23" class="byte-char">s</text>
+      <rect x="180" y="0" width="18" height="46" class="color-known"/>
+      <text x="189" y="23" class="byte-char">s</text>
+      <rect x="198" y="0" width="18" height="46" class="color-known"/>
+      <text x="207" y="23" class="byte-char">i</text>
+      <rect x="216" y="0" width="18" height="46" class="color-known"/>
+      <text x="225" y="23" class="byte-char">o</text>
+      <rect x="234" y="0" width="18" height="46" class="color-known"/>
+      <text x="243" y="23" class="byte-char">n</text>
+      <rect x="252" y="0" width="18" height="46" class="color-known"/>
+      <text x="261" y="23" class="byte-char">=</text>
+
+      <rect x="270" y="0" width="20" height="46" class="color-guess"/>
+      <text x="280" y="23" class="byte-char-guess">g</text>
+    </g>
+
+    <text x="20" y="218" class="text-body" font-weight="bold">Ciphertext đoán thu được:</text>
+    <rect x="20" y="230" width="350" height="38" class="box-block" fill="#fef2f2" stroke="#e53e3e"/>
+    <text x="195" y="254" class="text-code" text-anchor="middle" fill="#c53030">Ciphertext Block G (C_guess)</text>
+  </g>
+
+  <path d="M 255 370 L 255 400 L 455 400" class="arrow-line" marker-end="url(#head)"/>
+  <path d="M 705 370 L 705 400 L 505 400" class="arrow-line" marker-end="url(#head)"/>
+
+  <g transform="translate(120, 420)">
+    <rect x="0" y="0" width="720" height="170" class="box-container" fill="#fffaf0" stroke="#f6ad55"/>
+    <text x="20" y="30" class="label-header">BƯỚC 3: So sánh tại Server Attacker</text>
+
+    <text x="360" y="72" class="text-code" text-anchor="middle" font-size="21">C_target == C_guess ?</text>
+
+    <g transform="translate(55, 96)">
+      <rect x="0" y="0" width="280" height="46" class="box-block" fill="#f0fdf4" stroke="#38a169"/>
+      <text x="140" y="29" class="text-body" text-anchor="middle" fill="#15803d" font-weight="bold">HIT: byte bí mật đầu = g</text>
+
+      <rect x="330" y="0" width="280" height="46" class="box-block" fill="#fef2f2" stroke="#e53e3e"/>
+      <text x="470" y="29" class="text-body" text-anchor="middle" fill="#c53030" font-weight="bold">MISS: đổi g rồi thử lại</text>
+    </g>
+  </g>
+
+  <rect x="160" y="618" width="15" height="15" class="color-known"/>
+  <text x="182" y="631" class="text-body">15 byte đã biết: ookie: session=</text>
+  <rect x="458" y="618" width="15" height="15" class="color-cookie"/>
+  <text x="480" y="631" class="text-body">Byte bí mật cần tìm</text>
+  <rect x="662" y="618" width="15" height="15" class="color-guess"/>
+  <text x="684" y="631" class="text-body">Byte đoán g</text>
+</svg>

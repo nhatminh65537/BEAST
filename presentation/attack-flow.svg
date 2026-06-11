@@ -1,0 +1,133 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1780" width="100%" height="100%">
+  <defs>
+    <style>
+      .bg { fill: #f5f7fb; }
+      .title { font-family: Arial, sans-serif; font-size: 34px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: Arial, sans-serif; font-size: 15px; font-weight: 500; fill: #334155; }
+
+      .stage { fill: #ffffff; stroke: #94a3b8; stroke-width: 2; rx: 12; }
+      .stage-ws { fill: #eef9ff; stroke: #0284c7; stroke-width: 2.4; rx: 12; }
+      .loop-outer { fill: #f0fdf4; stroke: #16a34a; stroke-width: 2.4; stroke-dasharray: 10 6; rx: 16; }
+      .loop-inner { fill: #fffbeb; stroke: #d97706; stroke-width: 2.4; stroke-dasharray: 8 5; rx: 16; }
+      .fault { fill: #fff1f2; stroke: #e11d48; stroke-width: 2.2; rx: 12; }
+      .done { fill: #f5f3ff; stroke: #7c3aed; stroke-width: 2.4; rx: 12; }
+      .decision { fill: #ffffff; stroke: #334155; stroke-width: 2.2; }
+
+      .h1 { font-family: Arial, sans-serif; font-size: 22px; font-weight: 700; fill: #0f172a; }
+      .h2 { font-family: Arial, sans-serif; font-size: 18px; font-weight: 700; fill: #1f2937; }
+      .txt { font-family: Arial, sans-serif; font-size: 14px; fill: #334155; }
+      .mono { font-family: Consolas, 'Courier New', monospace; font-size: 13px; font-weight: 700; fill: #7f1d1d; }
+      .lbl { font-family: Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #334155; }
+
+      .line { stroke: #64748b; stroke-width: 2.6; fill: none; }
+      .line-loop { stroke: #16a34a; stroke-width: 2.6; fill: none; stroke-dasharray: 8 6; }
+      .line-inner { stroke: #d97706; stroke-width: 2.6; fill: none; stroke-dasharray: 6 6; }
+      .line-fault { stroke: #e11d48; stroke-width: 2.6; fill: none; stroke-dasharray: 5 7; }
+      .line-done { stroke: #7c3aed; stroke-width: 2.8; fill: none; }
+    </style>
+
+    <marker id="arr" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto">
+      <polygon points="0 0, 12 5, 0 10" fill="#64748b"/>
+    </marker>
+    <marker id="arrLoop" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto">
+      <polygon points="0 0, 12 5, 0 10" fill="#16a34a"/>
+    </marker>
+    <marker id="arrInner" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto">
+      <polygon points="0 0, 12 5, 0 10" fill="#d97706"/>
+    </marker>
+    <marker id="arrFault" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto">
+      <polygon points="0 0, 12 5, 0 10" fill="#e11d48"/>
+    </marker>
+    <marker id="arrDone" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto">
+      <polygon points="0 0, 12 5, 0 10" fill="#7c3aed"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1200" height="1780"/>
+
+  <text class="title" x="36" y="54">BEAST Attack Flow - Detailed Outer/Inner Loop Logic</text>
+  <text class="subtitle" x="36" y="82">This flow maps browser payload, attacker API, proxy stream and WebSocket-driven brute force with fault handling.</text>
+
+  <rect class="stage" x="120" y="110" width="960" height="98"/>
+  <text class="h2" x="150" y="142">Preconditions</text>
+  <text class="txt" x="150" y="168">1) Victim is authenticated on target and has session cookie.</text>
+  <text class="txt" x="150" y="190">2) Payload JS executes in browser context and can call attacker API + open WSS.</text>
+
+  <rect class="stage-ws" x="120" y="242" width="960" height="170"/>
+  <text class="h1" x="150" y="278">Phase 1 - WebSocket Handshake and Baseline Setup</text>
+  <text class="txt" x="150" y="308">- JS requests padding from attacker API and opens wss://target/beast?pad=...</text>
+  <text class="txt" x="150" y="332">- Browser automatically includes real session cookie in request context.</text>
+  <text class="txt" x="150" y="356">- Target upgrades to WebSocket and emits encrypted records through MITM path.</text>
+  <text class="mono" x="150" y="384">Legacy handshake profile in lab: Hixie-76 style headers + TLS 1.0 CBC traffic</text>
+
+  <path class="line" d="M600 412 L600 452" marker-end="url(#arr)"/>
+
+  <rect class="loop-outer" x="90" y="452" width="1020" height="1180"/>
+  <text class="h1" x="118" y="486" fill="#166534">Outer Loop (per byte recovery): while recovered_len &lt; secret_length</text>
+
+  <rect class="stage" x="190" y="510" width="820" height="120"/>
+  <text class="h2" x="220" y="544">Step O1 - Align target block</text>
+  <text class="txt" x="220" y="568">- Browser -&gt; attacker: GET /get_padding</text>
+  <text class="txt" x="220" y="590">- Attacker computes block_position using known prefix length + recovered bytes.</text>
+  <text class="mono" x="220" y="614">Output: padding string and baseline index for target ciphertext block</text>
+
+  <path class="line" d="M600 632 L600 672" marker-end="url(#arr)"/>
+
+  <rect class="stage" x="190" y="672" width="820" height="120"/>
+  <text class="h2" x="220" y="706">Step O2 - Capture baseline blocks</text>
+  <text class="txt" x="220" y="730">- Browser opens/refreshes WSS and attacker calls /connect_socket_ack.</text>
+  <text class="txt" x="220" y="752">- Attacker reads monitor stream packet to set true_block, true_pre_block, iv_block.</text>
+  <text class="mono" x="220" y="776">Baseline anchors used for all candidates in current byte round</text>
+
+  <path class="line" d="M600 794 L600 834" marker-end="url(#arr)"/>
+
+  <rect class="loop-inner" x="150" y="834" width="900" height="560"/>
+  <text class="h1" x="178" y="868" fill="#b45309">Inner Loop (candidate brute force): iterate alphabet for next byte</text>
+
+  <rect class="stage" x="220" y="892" width="760" height="110"/>
+  <text class="h2" x="250" y="924">Step I1 - Generate and send candidate</text>
+  <text class="txt" x="250" y="946">- Browser requests /get_plaintext and receives crafted guess payload.</text>
+  <text class="txt" x="250" y="968">- Browser sends candidate through WebSocket frame to target.</text>
+  <text class="mono" x="250" y="990">Candidate = prefix + recovered + guessed_char, adjusted for CBC block math</text>
+
+  <path class="line" d="M600 1002 L600 1040" marker-end="url(#arr)"/>
+
+  <rect class="stage" x="220" y="1040" width="760" height="110"/>
+  <text class="h2" x="250" y="1072">Step I2 - Observe ciphertext and evaluate</text>
+  <text class="txt" x="250" y="1094">- Proxy monitor streams fresh ciphertext metadata to attacker.</text>
+  <text class="txt" x="250" y="1116">- Attacker compares current block against true_block and returns result.</text>
+  <text class="mono" x="250" y="1138">Decision signal: found=true OR found=false/reset_socket</text>
+
+  <path class="line" d="M600 1150 L600 1188" marker-end="url(#arr)"/>
+
+  <polygon class="decision" points="600,1188 720,1260 600,1332 480,1260"/>
+  <text class="h2" x="552" y="1254">Match?</text>
+  <text class="txt" x="545" y="1275">C_guess == C_target</text>
+
+  <path class="line-inner" d="M720 1260 L900 1260 L900 947 L980 947" marker-end="url(#arrInner)"/>
+  <text class="lbl" x="860" y="1242" fill="#b45309">NO: next candidate</text>
+
+  <path class="line-loop" d="M600 1332 L600 1380" marker-end="url(#arrLoop)"/>
+  <text class="lbl" x="620" y="1366" fill="#166534">YES: append recovered byte</text>
+
+  <rect class="fault" x="190" y="1420" width="820" height="110"/>
+  <text class="h2" x="220" y="1452" fill="#be123c">Fault Handling Path</text>
+  <text class="txt" x="220" y="1474">- If alphabet exhausted or WS broken: set reset_socket, close/reconnect WSS, re-prime baseline.</text>
+  <text class="txt" x="220" y="1496">- If backend is_running=false: stop client loop immediately.</text>
+  <text class="mono" x="220" y="1518">Recovery action: go back to Step O1 / Step O2 depending on failure point</text>
+
+  <path class="line-fault" d="M480 1260 L130 1260 L130 1475 L190 1475" marker-end="url(#arrFault)"/>
+  <text class="lbl" x="142" y="1244" fill="#be123c">NO and cannot continue safely</text>
+
+  <path class="line-loop" d="M600 1530 L600 1575" marker-end="url(#arrLoop)"/>
+
+  <rect class="done" x="260" y="1575" width="680" height="130"/>
+  <text class="h1" x="290" y="1612" fill="#6d28d9">Completion</text>
+  <text class="txt" x="290" y="1638">- Browser checks /status; if num_bytes == secret_length, outer loop exits.</text>
+  <text class="txt" x="290" y="1660">- Attacker stops state and closes stream/socket resources.</text>
+  <text class="mono" x="290" y="1684">Terminal condition: full cookie recovered OR explicit stop command</text>
+
+  <rect class="stage" x="36" y="1720" width="1128" height="44"/>
+  <text class="small" x="56" y="1748">Legend: gray arrows = main progression, orange dashed = inner retry, green dashed = successful loop advance, red dashed = fault path.</text>
+</svg>

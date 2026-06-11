@@ -1,0 +1,76 @@
+GET /beast HTTP/1.1
+Upgrade: WebSocket
+Connection: Upgrade
+Host: 192.168.160.1
+Origin: https://192.168.160.1
+Sec-WebSocket-Key1: |P1`7  8i`6 5 64 F7  c1,0D
+Sec-WebSocket-Key2: n =Xg2F3r712C %\ 3e29^h1
+Cookie: session=6fbfc4b1e3f9b76835ac680176b76d3a
+
+w���S[t
+---
+GET /beast HTTP/1.1
+Upgrade: WebSocket
+Connection: Upgrade
+Host: 192.168.160.1
+Origin: https://192.168.160.1
+Sec-WebSocket-Key1: 2J RC 9'1k1 W  13r3gqS320
+Sec-WebSocket-Key2: 2  9  4 638    632 j 2+
+Cookie: session=c3d069a829a2c549e884407cbf36442d
+
+�x)J_�
+---
+GET /beast HTTP/1.1
+Upgrade: WebSocket
+Connection: Upgrade
+Host: 192.168.160.1
+Origin: https://192.168.160.1
+Sec-WebSocket-Key1: 20\3@  R w0 54 zj x  9*  ,9  40
+Sec-WebSocket-Key2: 2|}p19 `   45 3( c5     53
+Cookie: session=c3d069a829a2c549e884407cbf36442d
+
+G?h��b
+---
+GET /beast HTTP/1.1
+Upgrade: WebSocket
+Connection: Upgrade
+Host: 192.168.160.1
+Origin: https://192.168.160.1
+Sec-WebSocket-Key1: 3 |7O e 96  7R6n@89XwQ5Xw 0E
+Sec-WebSocket-Key2: {6   99 10   IIaZ$  dn19   16
+Cookie: session=c3d069a829a2c549e884407cbf36442d
+
+iɦT��
+---
+GET /beast HTTP/1.1
+Upgrade: WebSocket
+Connection: Upgrade
+Host: 192.168.160.1
+Origin: https://192.168.160.1
+Sec-WebSocket-Key1: 9 "7YUB  3 7|BD5  0b    k,3 6K
+Sec-WebSocket-Key2: E I341F5 19m3e10 |3
+Cookie: session=c3d069a829a2c549e884407cbf36442d
+
+0U���ֽk
+---
+GET /beast HTTP/1.1
+Host: 192.168.160.1:443
+Cookie: session=2bf9355a6dff0132cad25a4c90b651a0
+Sec-WebSocket-Key1: 1=548     3    6
+Connection: Upgrade
+Sec-WebSocket-Key2: &( ) 2X2O7,  2 8 %+  a0
+Upgrade: WebSocket
+Origin: https://192.168.160.1
+
+%�TƆ2�7
+---
+GET /beast?pad=12345 HTTP/1.1
+Cookie: session=2bf9355a6dff0132cad25a4c90b651a0
+Upgrade: WebSocket
+Sec-WebSocket-Key2: . 9#o 1 2i"_   #i  g * 3  %6
+Host: 192.168.160.1:443
+Origin: https://192.168.160.1
+Sec-WebSocket-Key1: $  1J ,42)R  -Q10 4
+Connection: Upgrade
+
+�a@��3	
